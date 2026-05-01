@@ -1,0 +1,253 @@
+﻿using System.Diagnostics;
+using SecurityMCP.Server.Core.Models;
+using SecurityMCP.Server.Core.Ports;
+
+namespace SecurityMCP.Server.Infrastructure.Adapters;
+
+public class SastScanner : ISecurityScanner
+{
+    public string Type => "SAST";
+
+    public async Task<SecurityReport> ScanAsync(string projectPath)
+    {
+        // Normalizar la ruta del proyecto
+        projectPath = Path.GetFullPath(projectPath);
+        
+        string proofPath = Path.Combine(projectPath, "proof");
+        string fileName = "sast_result.md";
+        string fullPath = Path.Combine(proofPath, fileName);
+
+        await Console.Error.WriteLineAsync($"[SAST] ProofPath: {proofPath}");
+        await Console.Error.WriteLineAsync($"[SAST] FullPath: {fullPath}");
+        
+        if (!Directory.Exists(proofPath))
+        {
+            Directory.CreateDirectory(proofPath);
+            await Console.Error.WriteLineAsync($"[SAST] Created directory: {proofPath}");
+        }
+        
+        var startInfo = new ProcessStartInfo
+        {
+            FileName = "semgrep",
+            // Removemos --quiet para obtener salida detallada, agregamos --json para formato estructurado
+            Arguments = $"scan --config=auto {projectPath} --json",
+            RedirectStandardOutput = true,
+            RedirectStandardError = true,
+            UseShellExecute = false,
+            CreateNoWindow = true
+        };
+
+        string output = "";
+        string errorOutput = "";
+        
+        try
+        {
+            using var process = Process.Start(startInfo);
+            if (process != null)
+            {
+                output = await process.StandardOutput.ReadToEndAsync();
+                errorOutput = await process.StandardError.ReadToEndAsync();
+                await process.WaitForExitAsync();
+
+                await Console.Error.WriteLineAsync($"[SAST] Exit code: {process.ExitCode}");
+                if (!string.IsNullOrEmpty(errorOutput))
+                {
+                    await Console.Error.WriteLineAsync($"[SAST] Stderr: {errorOutput}");
+                }
+            }
+        }
+        catch (Exception ex) 
+        { 
+            output = $"Error al ejecutar Semgrep: {ex.Message}";
+            await Console.Error.WriteLineAsync($"[SAST] Error: {ex.Message}");
+        }
+
+        // Parsear JSON y generar markdown detallado
+        string markdownContent = GenerateDetailedMarkdown(output, errorOutput, projectPath);
+        
+        await File.WriteAllTextAsync(fullPath, markdownContent);
+        await Console.Error.WriteLineAsync($"[SAST] File written successfully: {fullPath}");
+
+        return new SecurityReport(
+            ToolName: "Semgrep",
+            ScannerType: "SAST",
+            MarkdownContent: markdownContent,
+            FileName: fileName,
+            GeneratedAt: DateTime.UtcNow
+        );
+    }
+
+    private string GenerateDetailedMarkdown(string jsonOutput, string errorOutput, string projectPath)
+    {
+        var sb = new System.Text.StringBuilder();
+        
+        sb.AppendLine("# REPORTE DE ANALISIS ESTATICO (SAST)");
+        sb.AppendLine("---");
+        sb.AppendLine($"**Herramienta:** Semgrep");
+        sb.AppendLine($"**Fecha:** {DateTime.Now:dd/MM/yyyy HH:mm:ss}");
+        sb.AppendLine($"**Proyecto:** {projectPath}");
+        sb.AppendLine();
+        sb.AppendLine("## Resumen Ejecutivo");
+        sb.AppendLine();
+
+        if (string.IsNullOrWhiteSpace(jsonOutput))
+        {
+            sb.AppendLine("⚠️ No se obtuvieron resultados del analisis.");
+            if (!string.IsNullOrEmpty(errorOutput))
+            {
+                sb.AppendLine();
+                sb.AppendLine("### Errores durante el escaneo:");
+                sb.AppendLine("```");
+                sb.AppendLine(errorOutput);
+                sb.AppendLine("```");
+            }
+            return sb.ToString();
+        }
+
+        try
+        {
+            using var doc = System.Text.Json.JsonDocument.Parse(jsonOutput);
+            var root = doc.RootElement;
+
+            // Extraer resultados
+            if (root.TryGetProperty("results", out var results))
+            {
+                var resultArray = results.EnumerateArray().ToList();
+                
+                sb.AppendLine($"**Total de vulnerabilidades encontradas:** {resultArray.Count}");
+                sb.AppendLine();
+
+                // Agrupar por severidad
+                var bySeverity = resultArray.GroupBy(r => 
+                    r.TryGetProperty("extra", out var extra) && 
+                    extra.TryGetProperty("severity", out var sev) 
+                    ? sev.GetString() ?? "UNKNOWN" 
+                    : "UNKNOWN");
+
+                foreach (var group in bySeverity.OrderByDescending(g => SeverityOrder(g.Key)))
+                {
+                    sb.AppendLine($"- **{group.Key.ToUpper()}:** {group.Count()}");
+                }
+
+                sb.AppendLine();
+                sb.AppendLine("---");
+                sb.AppendLine();
+                sb.AppendLine("## Vulnerabilidades Detalladas");
+                sb.AppendLine();
+
+                int counter = 1;
+                foreach (var result in resultArray)
+                {
+                    sb.AppendLine($"### {counter}. Vulnerabilidad Detectada");
+                    sb.AppendLine();
+
+                    // Severidad
+                    if (result.TryGetProperty("extra", out var extra))
+                    {
+                        if (extra.TryGetProperty("severity", out var severity))
+                        {
+                            var sev = severity.GetString()?.ToUpper() ?? "UNKNOWN";
+                            var icon = sev switch
+                            {
+                                "ERROR" => "🔴",
+                                "WARNING" => "🟡",
+                                "INFO" => "🔵",
+                                _ => "⚪"
+                            };
+                            sb.AppendLine($"**Severidad:** {icon} {sev}");
+                        }
+
+                        // Mensaje
+                        if (extra.TryGetProperty("message", out var message))
+                        {
+                            sb.AppendLine($"**Descripcion:** {message.GetString()}");
+                        }
+
+                        // Metadata adicional
+                        if (extra.TryGetProperty("metadata", out var metadata))
+                        {
+                            if (metadata.TryGetProperty("cwe", out var cwe))
+                            {
+                                sb.AppendLine($"**CWE:** {string.Join(", ", cwe.EnumerateArray().Select(c => c.GetString()))}");
+                            }
+                            if (metadata.TryGetProperty("owasp", out var owasp))
+                            {
+                                sb.AppendLine($"**OWASP:** {string.Join(", ", owasp.EnumerateArray().Select(o => o.GetString()))}");
+                            }
+                        }
+                    }
+
+                    // Ubicacion
+                    if (result.TryGetProperty("path", out var path))
+                    {
+                        sb.AppendLine($"**Archivo:** `{path.GetString()}`");
+                    }
+
+                    if (result.TryGetProperty("start", out var start))
+                    {
+                        if (start.TryGetProperty("line", out var line))
+                        {
+                            sb.AppendLine($"**Linea:** {line.GetInt32()}");
+                        }
+                    }
+
+                    // Codigo vulnerable
+                    if (result.TryGetProperty("extra", out var extraCode) && 
+                        extraCode.TryGetProperty("lines", out var lines))
+                    {
+                        sb.AppendLine();
+                        sb.AppendLine("**Codigo vulnerable:**");
+                        sb.AppendLine("```");
+                        sb.AppendLine(lines.GetString());
+                        sb.AppendLine("```");
+                    }
+
+                    // Recomendacion
+                    if (result.TryGetProperty("extra", out var extraFix) && 
+                        extraFix.TryGetProperty("metadata", out var metadataFix) &&
+                        metadataFix.TryGetProperty("fix", out var fix))
+                    {
+                        sb.AppendLine();
+                        sb.AppendLine("**Recomendacion:**");
+                        sb.AppendLine(fix.GetString());
+                    }
+
+                    sb.AppendLine();
+                    sb.AppendLine("---");
+                    sb.AppendLine();
+                    counter++;
+                }
+            }
+            else
+            {
+                sb.AppendLine("✅ No se detectaron vulnerabilidades.");
+            }
+        }
+        catch (Exception ex)
+        {
+            sb.AppendLine($"⚠️ Error al parsear resultados: {ex.Message}");
+            sb.AppendLine();
+            sb.AppendLine("### Salida raw:");
+            sb.AppendLine("```");
+            sb.AppendLine(jsonOutput);
+            sb.AppendLine("```");
+        }
+
+        sb.AppendLine();
+        sb.AppendLine("---");
+        sb.AppendLine("*Fin del reporte SAST*");
+
+        return sb.ToString();
+    }
+
+    private int SeverityOrder(string severity)
+    {
+        return severity?.ToUpper() switch
+        {
+            "ERROR" => 3,
+            "WARNING" => 2,
+            "INFO" => 1,
+            _ => 0
+        };
+    }
+}       

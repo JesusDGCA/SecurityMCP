@@ -1,0 +1,118 @@
+﻿using System;
+using System.Diagnostics;
+using System.Threading.Tasks;
+
+namespace SecurityMCP.Server.Infrastructure.Diagnostics;
+
+public class ToolDiagnosticService
+{
+    public static async Task<ToolDiagnosticResult> CheckToolAsync(string toolName, string testCommand = "--version")
+    {
+        var result = new ToolDiagnosticResult { ToolName = toolName };
+        var startTime = DateTime.UtcNow;
+
+        try
+        {
+            // Intentar crear proceso para el tool
+            var startInfo = new ProcessStartInfo
+            {
+                FileName = toolName,
+                Arguments = testCommand,
+                RedirectStandardOutput = true,
+                RedirectStandardError = true,
+                UseShellExecute = false,
+                CreateNoWindow = true,
+                Timeout = 5000
+            };
+
+            using var process = Process.Start(startInfo);
+            if (process == null)
+            {
+                result.IsAvailable = false;
+                result.ErrorMessage = $"No se pudo iniciar el proceso para {toolName}";
+                result.DiagnosticTime = DateTime.UtcNow - startTime;
+                return result;
+            }
+
+            // Esperar a que termine con timeout
+            bool completed = await process.WaitForExitAsync(TimeSpan.FromSeconds(5));
+            
+            var stdout = await process.StandardOutput.ReadToEndAsync();
+            var stderr = await process.StandardError.ReadToEndAsync();
+
+            if (!completed)
+            {
+                process.Kill();
+                result.IsAvailable = false;
+                result.ErrorMessage = $"El comando timeout después de 5 segundos";
+                result.DiagnosticTime = DateTime.UtcNow - startTime;
+                return result;
+            }
+
+            result.IsAvailable = process.ExitCode == 0 || !string.IsNullOrEmpty(stdout);
+            result.ExitCode = process.ExitCode;
+            result.StandardOutput = stdout.Length > 500 ? stdout.Substring(0, 500) : stdout;
+            result.StandardError = stderr.Length > 500 ? stderr.Substring(0, 500) : stderr;
+            result.DiagnosticTime = DateTime.UtcNow - startTime;
+        }
+        catch (Exception ex)
+        {
+            result.IsAvailable = false;
+            result.ErrorMessage = $"Excepción: {ex.GetType().Name} - {ex.Message}";
+            result.DiagnosticTime = DateTime.UtcNow - startTime;
+        }
+
+        return result;
+    }
+
+    public static async Task<string> GenerateDiagnosticReport(string[] toolNames)
+    {
+        var sb = new System.Text.StringBuilder();
+        sb.AppendLine("╔════════════════════════════════════════════════════════════════╗");
+        sb.AppendLine("║         REPORTE DE DIAGNÓSTICO DE HERRAMIENTAS                  ║");
+        sb.AppendLine("╚════════════════════════════════════════════════════════════════╝");
+        sb.AppendLine();
+        sb.AppendLine($"Fecha: {DateTime.Now:dd/MM/yyyy HH:mm:ss}");
+        sb.AppendLine();
+
+        foreach (var toolName in toolNames)
+        {
+            var toolResult = await CheckToolAsync(toolName);
+            
+            string status = toolResult.IsAvailable ? "✓ DISPONIBLE" : "✗ NO DISPONIBLE";
+            string statusIcon = toolResult.IsAvailable ? "🟢" : "🔴";
+            
+            sb.AppendLine($"{statusIcon} {toolName.ToUpper()}: {status}");
+            sb.AppendLine($"   Tiempo de diagnóstico: {toolResult.DiagnosticTime.TotalMilliseconds:F2}ms");
+            
+            if (!toolResult.IsAvailable)
+            {
+                sb.AppendLine($"   Error: {toolResult.ErrorMessage}");
+            }
+            else
+            {
+                sb.AppendLine($"   Código de salida: {toolResult.ExitCode}");
+                if (!string.IsNullOrEmpty(toolResult.StandardOutput))
+                {
+                    var firstLine = toolResult.StandardOutput.Split('\n')[0];
+                    sb.AppendLine($"   Versión: {firstLine.Substring(0, Math.Min(60, firstLine.Length))}");
+                }
+            }
+            
+            sb.AppendLine();
+        }
+
+        return sb.ToString();
+    }
+}
+
+public class ToolDiagnosticResult
+{
+    public string ToolName { get; set; }
+    public bool IsAvailable { get; set; }
+    public int? ExitCode { get; set; }
+    public string StandardOutput { get; set; }
+    public string StandardError { get; set; }
+    public string ErrorMessage { get; set; }
+    public TimeSpan DiagnosticTime { get; set; }
+}

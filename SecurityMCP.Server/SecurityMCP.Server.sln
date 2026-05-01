@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SecurityMCP.Server", "SecurityMCP.Server.csproj", "{D72C265B-80B3-86D7-D0E7-764214954219}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D72C265B-80B3-86D7-D0E7-764214954219}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D72C265B-80B3-86D7-D0E7-764214954219}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D72C265B-80B3-86D7-D0E7-764214954219}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D72C265B-80B3-86D7-D0E7-764214954219}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {18B7EB1D-A9DD-43A4-8707-E9464D8A150B}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,111 @@
+﻿using System.Diagnostics;
+using SecurityMCP.Server.Core.Models;
+using SecurityMCP.Server.Core.Ports;
+
+namespace SecurityMCP.Server.Infrastructure.Adapters;
+
+public class DastScanner : ISecurityScanner
+{
+    public string Type => "DAST";
+
+    public async Task<SecurityReport> ScanAsync(string projectPath)
+    {
+        return await ScanAsync("http://localhost", projectPath);
+    }
+
+    public async Task<SecurityReport> ScanAsync(string targetUrl, string projectPath)
+    {
+        // Normalizar la ruta del proyecto
+        projectPath = Path.GetFullPath(projectPath);
+        
+        string proofPath = Path.Combine(projectPath, "proof");
+        string fileName = "dast_result.md";
+        string fullPath = Path.Combine(proofPath, fileName);
+
+        await Console.Error.WriteLineAsync($"[DAST] ProofPath: {proofPath}");
+        await Console.Error.WriteLineAsync($"[DAST] FullPath: {fullPath}");
+        await Console.Error.WriteLineAsync($"[DAST] Target URL: {targetUrl}");
+
+        var startInfo = new ProcessStartInfo
+        {
+            FileName = "docker",
+            Arguments = $"run --rm -v {proofPath}:/zap/wrk:rw -t owasp/zap2docker-stable zap-baseline.py -t {targetUrl} -J zap-report.json",
+            RedirectStandardOutput = true,
+            RedirectStandardError = true,
+            UseShellExecute = false,
+            CreateNoWindow = true
+        };
+
+        string output = "";
+        string errorOutput = "";
+
+        try
+        {
+            using var process = Process.Start(startInfo);
+            if (process != null)
+            {
+                output = await process.StandardOutput.ReadToEndAsync();
+                errorOutput = await process.StandardError.ReadToEndAsync();
+                await process.WaitForExitAsync();
+
+                await Console.Error.WriteLineAsync($"[DAST] Exit code: {process.ExitCode}");
+            }
+        }
+        catch (Exception ex)
+        {
+            output = $"Error: {ex.Message}";
+            await Console.Error.WriteLineAsync($"[DAST] Error: {ex.Message}");
+        }
+
+        string contenido = GenerateDetailedDastMarkdown(output, errorOutput, targetUrl);
+
+        if (!Directory.Exists(proofPath))
+        {
+            Directory.CreateDirectory(proofPath);
+            await Console.Error.WriteLineAsync($"[DAST] Created directory: {proofPath}");
+        }
+
+        await File.WriteAllTextAsync(fullPath, contenido);
+        await Console.Error.WriteLineAsync($"[DAST] File written successfully: {fullPath}");
+
+        return new SecurityReport("OWASP ZAP", "DAST", contenido, fileName, DateTime.UtcNow);
+    }
+
+    private string GenerateDetailedDastMarkdown(string output, string errorOutput, string targetUrl)
+    {
+        var sb = new System.Text.StringBuilder();
+
+        sb.AppendLine("# REPORTE DE ANALISIS DINAMICO (DAST)");
+        sb.AppendLine("---");
+        sb.AppendLine("**Herramienta:** OWASP ZAP");
+        sb.AppendLine($"**Fecha:** {DateTime.Now:dd/MM/yyyy HH:mm:ss}");
+        sb.AppendLine($"**Target URL:** {targetUrl}");
+        sb.AppendLine();
+        sb.AppendLine("## Analisis de Seguridad en Tiempo de Ejecucion");
+        sb.AppendLine("Este escaneo analiza la aplicacion en ejecucion para detectar vulnerabilidades.");
+        sb.AppendLine();
+
+        if (string.IsNullOrWhiteSpace(output))
+        {
+            sb.AppendLine("✅ No se detectaron vulnerabilidades en tiempo de ejecucion.");
+            if (!string.IsNullOrEmpty(errorOutput))
+            {
+                sb.AppendLine();
+                sb.AppendLine("### Errores durante el escaneo:");
+                sb.AppendLine("```");
+                sb.AppendLine(errorOutput);
+                sb.AppendLine("```");
+            }
+            return sb.ToString();
+        }
+
+        sb.AppendLine("### Resultados:");
+        sb.AppendLine("```");
+        sb.AppendLine(output);
+        sb.AppendLine("```");
+
+        sb.AppendLine();
+        sb.AppendLine("*Fin del reporte DAST*");
+        return sb.ToString();
+    }
+}

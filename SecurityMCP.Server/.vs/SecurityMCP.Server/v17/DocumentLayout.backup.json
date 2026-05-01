@@ -1,0 +1,215 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Jezuz\\OneDrive\\Escritorio\\SecurityMCP\\SecurityMCP.Server\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Jezuz\\OneDrive\\Escritorio\\SecurityMCP\\SecurityMCP.Server\\Program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Jezuz\\OneDrive\\Escritorio\\SecurityMCP\\SecurityMCP.Server\\Infrastructure\\Adapters\\ScaScanner.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Infrastructure\\Adapters\\ScaScanner.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Jezuz\\OneDrive\\Escritorio\\SecurityMCP\\SecurityMCP.Server\\Infrastructure\\Adapters\\DastScanner.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Infrastructure\\Adapters\\DastScanner.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Jezuz\\OneDrive\\Escritorio\\SecurityMCP\\SecurityMCP.Server\\Infrastructure\\Adapters\\SastScanner.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Infrastructure\\Adapters\\SastScanner.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Jezuz\\OneDrive\\Escritorio\\SecurityMCP\\SecurityMCP.Server\\Infrastructure\\Adapters\\IastScanner.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Infrastructure\\Adapters\\IastScanner.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Jezuz\\OneDrive\\Escritorio\\SecurityMCP\\SecurityMCP.Server\\Application\\SecurityOrchestrator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Application\\SecurityOrchestrator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Jezuz\\OneDrive\\Escritorio\\SecurityMCP\\SecurityMCP.Server\\Dockerfile||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Dockerfile||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Jezuz\\OneDrive\\Escritorio\\SecurityMCP\\SecurityMCP.Server\\Core\\Models\\SecurityReport.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Core\\Models\\SecurityReport.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Jezuz\\OneDrive\\Escritorio\\SecurityMCP\\SecurityMCP.Server\\Infrastructure\\Reporting\\PdfGenerator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Infrastructure\\Reporting\\PdfGenerator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Jezuz\\OneDrive\\Escritorio\\SecurityMCP\\SecurityMCP.Server\\Core\\Ports\\ISecurityScanner.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Core\\Ports\\ISecurityScanner.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Jezuz\\OneDrive\\Escritorio\\SecurityMCP\\SecurityMCP.Server\\SecurityMCP.Server.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SecurityMCP.Server.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 6,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ScaScanner.cs",
+              "DocumentMoniker": "C:\\Users\\Jezuz\\OneDrive\\Escritorio\\SecurityMCP\\SecurityMCP.Server\\Infrastructure\\Adapters\\ScaScanner.cs",
+              "RelativeDocumentMoniker": "Infrastructure\\Adapters\\ScaScanner.cs",
+              "ToolTip": "C:\\Users\\Jezuz\\OneDrive\\Escritorio\\SecurityMCP\\SecurityMCP.Server\\Infrastructure\\Adapters\\ScaScanner.cs",
+              "RelativeToolTip": "Infrastructure\\Adapters\\ScaScanner.cs",
+              "ViewState": "AgIAALQAAAAAAAAAAAAUwMUAAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-27T02:32:11.41Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "SastScanner.cs",
+              "DocumentMoniker": "C:\\Users\\Jezuz\\OneDrive\\Escritorio\\SecurityMCP\\SecurityMCP.Server\\Infrastructure\\Adapters\\SastScanner.cs",
+              "RelativeDocumentMoniker": "Infrastructure\\Adapters\\SastScanner.cs",
+              "ToolTip": "C:\\Users\\Jezuz\\OneDrive\\Escritorio\\SecurityMCP\\SecurityMCP.Server\\Infrastructure\\Adapters\\SastScanner.cs",
+              "RelativeToolTip": "Infrastructure\\Adapters\\SastScanner.cs",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAhwPwAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-27T02:32:03.665Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "IastScanner.cs",
+              "DocumentMoniker": "C:\\Users\\Jezuz\\OneDrive\\Escritorio\\SecurityMCP\\SecurityMCP.Server\\Infrastructure\\Adapters\\IastScanner.cs",
+              "RelativeDocumentMoniker": "Infrastructure\\Adapters\\IastScanner.cs",
+              "ToolTip": "C:\\Users\\Jezuz\\OneDrive\\Escritorio\\SecurityMCP\\SecurityMCP.Server\\Infrastructure\\Adapters\\IastScanner.cs",
+              "RelativeToolTip": "Infrastructure\\Adapters\\IastScanner.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAD4v0MAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-27T02:43:23.633Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "DastScanner.cs",
+              "DocumentMoniker": "C:\\Users\\Jezuz\\OneDrive\\Escritorio\\SecurityMCP\\SecurityMCP.Server\\Infrastructure\\Adapters\\DastScanner.cs",
+              "RelativeDocumentMoniker": "Infrastructure\\Adapters\\DastScanner.cs",
+              "ToolTip": "C:\\Users\\Jezuz\\OneDrive\\Escritorio\\SecurityMCP\\SecurityMCP.Server\\Infrastructure\\Adapters\\DastScanner.cs",
+              "RelativeToolTip": "Infrastructure\\Adapters\\DastScanner.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAhwBQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-27T02:43:06.609Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "SecurityOrchestrator.cs",
+              "DocumentMoniker": "C:\\Users\\Jezuz\\OneDrive\\Escritorio\\SecurityMCP\\SecurityMCP.Server\\Application\\SecurityOrchestrator.cs",
+              "RelativeDocumentMoniker": "Application\\SecurityOrchestrator.cs",
+              "ToolTip": "C:\\Users\\Jezuz\\OneDrive\\Escritorio\\SecurityMCP\\SecurityMCP.Server\\Application\\SecurityOrchestrator.cs",
+              "RelativeToolTip": "Application\\SecurityOrchestrator.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAkwBgAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-27T02:45:34.056Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\Jezuz\\OneDrive\\Escritorio\\SecurityMCP\\SecurityMCP.Server\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\Jezuz\\OneDrive\\Escritorio\\SecurityMCP\\SecurityMCP.Server\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAHgAAAAAAAAAAADwv4sAAABDAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-27T02:10:15.066Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Dockerfile",
+              "DocumentMoniker": "C:\\Users\\Jezuz\\OneDrive\\Escritorio\\SecurityMCP\\SecurityMCP.Server\\Dockerfile",
+              "RelativeDocumentMoniker": "Dockerfile",
+              "ToolTip": "C:\\Users\\Jezuz\\OneDrive\\Escritorio\\SecurityMCP\\SecurityMCP.Server\\Dockerfile",
+              "RelativeToolTip": "Dockerfile",
+              "ViewState": "AgIAACIAAAAAAAAAAAD4vzQAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-01-27T02:47:37.889Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "SecurityReport.cs",
+              "DocumentMoniker": "C:\\Users\\Jezuz\\OneDrive\\Escritorio\\SecurityMCP\\SecurityMCP.Server\\Core\\Models\\SecurityReport.cs",
+              "RelativeDocumentMoniker": "Core\\Models\\SecurityReport.cs",
+              "ToolTip": "C:\\Users\\Jezuz\\OneDrive\\Escritorio\\SecurityMCP\\SecurityMCP.Server\\Core\\Models\\SecurityReport.cs",
+              "RelativeToolTip": "Core\\Models\\SecurityReport.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAACAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-27T02:31:14.686Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "PdfGenerator.cs",
+              "DocumentMoniker": "C:\\Users\\Jezuz\\OneDrive\\Escritorio\\SecurityMCP\\SecurityMCP.Server\\Infrastructure\\Reporting\\PdfGenerator.cs",
+              "RelativeDocumentMoniker": "Infrastructure\\Reporting\\PdfGenerator.cs",
+              "ToolTip": "C:\\Users\\Jezuz\\OneDrive\\Escritorio\\SecurityMCP\\SecurityMCP.Server\\Infrastructure\\Reporting\\PdfGenerator.cs",
+              "RelativeToolTip": "Infrastructure\\Reporting\\PdfGenerator.cs",
+              "ViewState": "AgIAABsAAAAAAAAAAAAUwC8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-27T02:32:20.488Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "ISecurityScanner.cs",
+              "DocumentMoniker": "C:\\Users\\Jezuz\\OneDrive\\Escritorio\\SecurityMCP\\SecurityMCP.Server\\Core\\Ports\\ISecurityScanner.cs",
+              "RelativeDocumentMoniker": "Core\\Ports\\ISecurityScanner.cs",
+              "ToolTip": "C:\\Users\\Jezuz\\OneDrive\\Escritorio\\SecurityMCP\\SecurityMCP.Server\\Core\\Ports\\ISecurityScanner.cs",
+              "RelativeToolTip": "Core\\Ports\\ISecurityScanner.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-27T02:31:45.44Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "SecurityMCP.Server.csproj",
+              "DocumentMoniker": "C:\\Users\\Jezuz\\OneDrive\\Escritorio\\SecurityMCP\\SecurityMCP.Server\\SecurityMCP.Server.csproj",
+              "RelativeDocumentMoniker": "SecurityMCP.Server.csproj",
+              "ToolTip": "C:\\Users\\Jezuz\\OneDrive\\Escritorio\\SecurityMCP\\SecurityMCP.Server\\SecurityMCP.Server.csproj",
+              "RelativeToolTip": "SecurityMCP.Server.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-01-27T02:10:12.8Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{cce594b6-0c39-4442-ba28-10c64ac7e89f}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

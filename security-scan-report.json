@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-01-28T02:23:41.800Z",
+  "projectPath": "C:\\Users\\Jezuz\\OneDrive\\Escritorio\\SecurityMCP",
+  "scans": {
+    "sast": {
+      "error": "Command failed: semgrep --config=auto \"C:\\Users\\Jezuz\\OneDrive\\Escritorio\\SecurityMCP\" --json --quiet"
+    },
+    "sca": {
+      "skipped": "No package.json found"
+    }
+  }
+}

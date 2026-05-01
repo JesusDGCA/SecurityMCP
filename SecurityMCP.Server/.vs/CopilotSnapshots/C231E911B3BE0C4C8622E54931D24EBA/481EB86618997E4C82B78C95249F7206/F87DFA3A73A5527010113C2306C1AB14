@@ -1,0 +1,162 @@
+﻿using System.Diagnostics;
+using SecurityMCP.Server.Core.Models;
+using SecurityMCP.Server.Core.Ports;
+
+namespace SecurityMCP.Server.Infrastructure.Adapters;
+
+public class DastScanner : ISecurityScanner
+{
+    public string Type => "DAST";
+
+    public async Task<SecurityReport> ScanAsync(string projectPath)
+    {
+        return await ScanAsync("http://localhost", projectPath);
+    }
+
+    public async Task<SecurityReport> ScanAsync(string targetUrl, string projectPath)
+    {
+        // Normalizar la ruta del proyecto
+        projectPath = Path.GetFullPath(projectPath);
+        var executionLog = new System.Collections.Generic.List<string>();
+        var startTime = DateTime.UtcNow;
+        
+        executionLog.Add($"[{DateTime.UtcNow:HH:mm:ss.fff}] INICIO: DAST Scanner");
+        executionLog.Add($"[{DateTime.UtcNow:HH:mm:ss.fff}] Target URL: {targetUrl}");
+        executionLog.Add($"[{DateTime.UtcNow:HH:mm:ss.fff}] Ruta del proyecto: {projectPath}");
+        executionLog.Add($"[{DateTime.UtcNow:HH:mm:ss.fff}] Directorio existe: {Directory.Exists(projectPath)}");
+        
+        string proofPath = Path.Combine(projectPath, "proof");
+        string fileName = "dast_result.md";
+        string fullPath = Path.Combine(proofPath, fileName);
+
+        executionLog.Add($"[{DateTime.UtcNow:HH:mm:ss.fff}] ProofPath: {proofPath}");
+        executionLog.Add($"[{DateTime.UtcNow:HH:mm:ss.fff}] FullPath: {fullPath}");
+
+        var startInfo = new ProcessStartInfo
+        {
+            FileName = "docker",
+            Arguments = $"run --rm -v {proofPath}:/zap/wrk:rw -t owasp/zap2docker-stable zap-baseline.py -t {targetUrl} -J zap-report.json",
+            RedirectStandardOutput = true,
+            RedirectStandardError = true,
+            UseShellExecute = false,
+            CreateNoWindow = true
+        };
+
+        executionLog.Add($"[{DateTime.UtcNow:HH:mm:ss.fff}] Comando: {startInfo.FileName}");
+        executionLog.Add($"[{DateTime.UtcNow:HH:mm:ss.fff}] Argumentos: {startInfo.Arguments}");
+
+        string output = "";
+        string errorOutput = "";
+        int exitCode = -1;
+
+        try
+        {
+            executionLog.Add($"[{DateTime.UtcNow:HH:mm:ss.fff}] Iniciando proceso Docker...");
+            using var process = Process.Start(startInfo);
+            if (process != null)
+            {
+                executionLog.Add($"[{DateTime.UtcNow:HH:mm:ss.fff}] Proceso iniciado. PID: {process.Id}");
+                
+                var stdOutTask = process.StandardOutput.ReadToEndAsync();
+                var stdErrTask = process.StandardError.ReadToEndAsync();
+                
+                executionLog.Add($"[{DateTime.UtcNow:HH:mm:ss.fff}] Aguardando salida del proceso...");
+                await Task.WhenAll(stdOutTask, stdErrTask, process.WaitForExitAsync());
+
+                output = stdOutTask.Result ?? "";
+                errorOutput = stdErrTask.Result ?? "";
+                exitCode = process.ExitCode;
+
+                executionLog.Add($"[{DateTime.UtcNow:HH:mm:ss.fff}] Proceso finalizado. Exit code: {exitCode}");
+                executionLog.Add($"[{DateTime.UtcNow:HH:mm:ss.fff}] Bytes de stdout: {output.Length}");
+                executionLog.Add($"[{DateTime.UtcNow:HH:mm:ss.fff}] Bytes de stderr: {errorOutput.Length}");
+                
+                if (!string.IsNullOrEmpty(errorOutput))
+                {
+                    var errLines = errorOutput.Split('\n').Take(5);
+                    foreach (var line in errLines)
+                    {
+                        if (!string.IsNullOrWhiteSpace(line))
+                            executionLog.Add($"[{DateTime.UtcNow:HH:mm:ss.fff}] STDERR: {line}");
+                    }
+                }
+            }
+            else
+            {
+                executionLog.Add($"[{DateTime.UtcNow:HH:mm:ss.fff}] ERROR: Process.Start retornó null");
+                errorOutput = "No se pudo iniciar el proceso docker";
+            }
+        }
+        catch (Exception ex)
+        {
+            executionLog.Add($"[{DateTime.UtcNow:HH:mm:ss.fff}] EXCEPCIÓN: {ex.GetType().Name} - {ex.Message}");
+            executionLog.Add($"[{DateTime.UtcNow:HH:mm:ss.fff}] StackTrace: {ex.StackTrace}");
+            errorOutput = $"Error: {ex.Message}";
+        }
+
+        executionLog.Add($"[{DateTime.UtcNow:HH:mm:ss.fff}] Tiempo total: {(DateTime.UtcNow - startTime).TotalSeconds:F2}s");
+
+        string contenido = GenerateDetailedDastMarkdown(output, errorOutput, targetUrl, executionLog);
+
+        if (!Directory.Exists(proofPath))
+        {
+            Directory.CreateDirectory(proofPath);
+            executionLog.Add($"[{DateTime.UtcNow:HH:mm:ss.fff}] Directorio creado: {proofPath}");
+        }
+
+        try
+        {
+            await File.WriteAllTextAsync(fullPath, contenido);
+            executionLog.Add($"[{DateTime.UtcNow:HH:mm:ss.fff}] Archivo escrito: {fullPath}");
+        }
+        catch (Exception ex)
+        {
+            executionLog.Add($"[{DateTime.UtcNow:HH:mm:ss.fff}] ERROR al escribir archivo: {ex.Message}");
+        }
+
+        foreach (var logLine in executionLog)
+        {
+            await Console.Error.WriteLineAsync(logLine);
+        }
+
+        return new SecurityReport("OWASP ZAP", "DAST", contenido, fileName, DateTime.UtcNow);
+    }
+
+    private string GenerateDetailedDastMarkdown(string output, string errorOutput, string targetUrl)
+    {
+        var sb = new System.Text.StringBuilder();
+
+        sb.AppendLine("# REPORTE DE ANALISIS DINAMICO (DAST)");
+        sb.AppendLine("---");
+        sb.AppendLine("**Herramienta:** OWASP ZAP");
+        sb.AppendLine($"**Fecha:** {DateTime.Now:dd/MM/yyyy HH:mm:ss}");
+        sb.AppendLine($"**Target URL:** {targetUrl}");
+        sb.AppendLine();
+        sb.AppendLine("## Analisis de Seguridad en Tiempo de Ejecucion");
+        sb.AppendLine("Este escaneo analiza la aplicacion en ejecucion para detectar vulnerabilidades.");
+        sb.AppendLine();
+
+        if (string.IsNullOrWhiteSpace(output))
+        {
+            sb.AppendLine("✅ No se detectaron vulnerabilidades en tiempo de ejecucion.");
+            if (!string.IsNullOrEmpty(errorOutput))
+            {
+                sb.AppendLine();
+                sb.AppendLine("### Errores durante el escaneo:");
+                sb.AppendLine("```");
+                sb.AppendLine(errorOutput);
+                sb.AppendLine("```");
+            }
+            return sb.ToString();
+        }
+
+        sb.AppendLine("### Resultados:");
+        sb.AppendLine("```");
+        sb.AppendLine(output);
+        sb.AppendLine("```");
+
+        sb.AppendLine();
+        sb.AppendLine("*Fin del reporte DAST*");
+        return sb.ToString();
+    }
+}

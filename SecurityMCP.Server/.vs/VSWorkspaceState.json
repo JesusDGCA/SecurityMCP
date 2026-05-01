@@ -1,0 +1,14 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\Application",
+    "\\bin",
+    "\\Core",
+    "\\Core\\Models",
+    "\\Infrastructure",
+    "\\Infrastructure\\Adapters",
+    "\\Infrastructure\\Reporting"
+  ],
+  "SelectedNode": "\\Program.cs",
+  "PreviewInSolutionExplorer": false
+}
